@@ -40,6 +40,11 @@ const empty: Filters = {
 };
 
 export default function Catalog({ products }: { products: Product[] }) {
+  const searchParams = useSearchParams();
+  return <CatalogContent key={searchParams.get("type") ?? "all"} products={products} />;
+}
+
+function CatalogContent({ products }: { products: Product[] }) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();

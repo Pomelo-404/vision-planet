@@ -8,7 +8,22 @@ type SaleRequest = {
   customerName?: string;
   phone?: string;
   notes?: string;
+  prescription?: {
+    odSphere?: string;
+    odCylinder?: string;
+    odAxis?: string;
+    odAddition?: string;
+    oiSphere?: string;
+    oiCylinder?: string;
+    oiAxis?: string;
+    oiAddition?: string;
+    pupilDistance?: string;
+    segmentHeight?: string;
+    prescriptionNotes?: string;
+  };
 };
+
+const clean = (value: unknown) => typeof value === "string" ? value.trim() : "";
 
 export async function POST(request: Request) {
   const cookieStore = await cookies();
@@ -20,6 +35,7 @@ export async function POST(request: Request) {
   const model = body.model?.trim().toUpperCase();
   const customerName = body.customerName?.trim();
   const phone = normalisePhone(body.phone?.trim() ?? "");
+  const prescription = body.prescription ?? {};
 
   if (!model || !customerName || phone.replace(/\D/g, "").length < 8) {
     return NextResponse.json(
@@ -59,6 +75,17 @@ export async function POST(request: Request) {
     color: product.color,
     price: product.price,
     notes: body.notes?.trim() ?? "",
+    odSphere: clean(prescription.odSphere),
+    odCylinder: clean(prescription.odCylinder),
+    odAxis: clean(prescription.odAxis),
+    odAddition: clean(prescription.odAddition),
+    oiSphere: clean(prescription.oiSphere),
+    oiCylinder: clean(prescription.oiCylinder),
+    oiAxis: clean(prescription.oiAxis),
+    oiAddition: clean(prescription.oiAddition),
+    pupilDistance: clean(prescription.pupilDistance),
+    segmentHeight: clean(prescription.segmentHeight),
+    prescriptionNotes: clean(prescription.prescriptionNotes),
   };
 
   try {

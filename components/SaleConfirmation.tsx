@@ -6,6 +6,34 @@ import { IconCheck, IconLock, IconShoppingBag } from "@tabler/icons-react";
 import { mxn } from "@/lib/format";
 import type { Product } from "@/lib/products";
 
+type Prescription = {
+  odSphere: string;
+  odCylinder: string;
+  odAxis: string;
+  odAddition: string;
+  oiSphere: string;
+  oiCylinder: string;
+  oiAxis: string;
+  oiAddition: string;
+  pupilDistance: string;
+  segmentHeight: string;
+  prescriptionNotes: string;
+};
+
+const emptyPrescription: Prescription = {
+  odSphere: "",
+  odCylinder: "",
+  odAxis: "",
+  odAddition: "",
+  oiSphere: "",
+  oiCylinder: "",
+  oiAxis: "",
+  oiAddition: "",
+  pupilDistance: "",
+  segmentHeight: "",
+  prescriptionNotes: "",
+};
+
 export default function SaleConfirmation({
   product,
   initialModel,
@@ -19,6 +47,7 @@ export default function SaleConfirmation({
   const [customerName, setCustomerName] = useState("");
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
+  const [prescription, setPrescription] = useState<Prescription>(emptyPrescription);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -43,7 +72,7 @@ export default function SaleConfirmation({
     const response = await fetch("/api/sales", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ model, customerName, phone, notes }),
+      body: JSON.stringify({ model, customerName, phone, notes, prescription }),
     });
     const data = (await response.json()) as { error?: string };
     setSaving(false);
@@ -112,6 +141,35 @@ export default function SaleConfirmation({
               <span>Número de WhatsApp</span>
               <input value={phone} onChange={(event) => setPhone(event.target.value)} inputMode="tel" autoComplete="tel" placeholder="Ej. 55 1234 5678" required />
             </label>
+            <fieldset className="prescription">
+              <legend>Talón de graduación óptica <em>Opcional</em></legend>
+              <p>Captura estos datos solo si el cliente requiere micas graduadas.</p>
+              <div className="rx-eyes">
+                <div className="rx-eye">
+                  <h3>Ojo derecho <abbr title="Ojo derecho">OD</abbr></h3>
+                  <div className="rx-fields">
+                    <label><span>Esfera</span><input value={prescription.odSphere} onChange={(event) => setPrescription((value) => ({ ...value, odSphere: event.target.value }))} inputMode="decimal" placeholder="-1.25" /></label>
+                    <label><span>Cilindro</span><input value={prescription.odCylinder} onChange={(event) => setPrescription((value) => ({ ...value, odCylinder: event.target.value }))} inputMode="decimal" placeholder="-0.50" /></label>
+                    <label><span>Eje</span><input value={prescription.odAxis} onChange={(event) => setPrescription((value) => ({ ...value, odAxis: event.target.value }))} inputMode="numeric" placeholder="180°" /></label>
+                    <label><span>Adición</span><input value={prescription.odAddition} onChange={(event) => setPrescription((value) => ({ ...value, odAddition: event.target.value }))} inputMode="decimal" placeholder="+2.00" /></label>
+                  </div>
+                </div>
+                <div className="rx-eye">
+                  <h3>Ojo izquierdo <abbr title="Ojo izquierdo">OI</abbr></h3>
+                  <div className="rx-fields">
+                    <label><span>Esfera</span><input value={prescription.oiSphere} onChange={(event) => setPrescription((value) => ({ ...value, oiSphere: event.target.value }))} inputMode="decimal" placeholder="-1.25" /></label>
+                    <label><span>Cilindro</span><input value={prescription.oiCylinder} onChange={(event) => setPrescription((value) => ({ ...value, oiCylinder: event.target.value }))} inputMode="decimal" placeholder="-0.50" /></label>
+                    <label><span>Eje</span><input value={prescription.oiAxis} onChange={(event) => setPrescription((value) => ({ ...value, oiAxis: event.target.value }))} inputMode="numeric" placeholder="180°" /></label>
+                    <label><span>Adición</span><input value={prescription.oiAddition} onChange={(event) => setPrescription((value) => ({ ...value, oiAddition: event.target.value }))} inputMode="decimal" placeholder="+2.00" /></label>
+                  </div>
+                </div>
+              </div>
+              <div className="rx-measurements">
+                <label><span>DP / distancia pupilar <em>mm</em></span><input value={prescription.pupilDistance} onChange={(event) => setPrescription((value) => ({ ...value, pupilDistance: event.target.value }))} inputMode="decimal" placeholder="62" /></label>
+                <label><span>Altura de montaje <em>mm</em></span><input value={prescription.segmentHeight} onChange={(event) => setPrescription((value) => ({ ...value, segmentHeight: event.target.value }))} inputMode="decimal" placeholder="18" /></label>
+              </div>
+              <label className="rx-observations"><span>Observaciones de graduación</span><textarea value={prescription.prescriptionNotes} onChange={(event) => setPrescription((value) => ({ ...value, prescriptionNotes: event.target.value }))} rows={2} placeholder="Tipo de mica, prisma u otra indicación" /></label>
+            </fieldset>
             <label>
               <span>Notas <em>Opcional</em></span>
               <textarea value={notes} onChange={(event) => setNotes(event.target.value)} rows={3} placeholder="Anticipo, entrega o detalles del pedido" />

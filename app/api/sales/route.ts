@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { getProducts } from "@/lib/sheet";
 import { isAuthorized, normalisePhone, saleCookieName } from "@/lib/sales";
@@ -106,5 +107,7 @@ export async function POST(request: Request) {
     );
   }
 
+  // La siguiente consulta del catálogo obtiene datos nuevos de la hoja.
+  revalidateTag("products", { expire: 0 });
   return NextResponse.json({ ok: true });
 }

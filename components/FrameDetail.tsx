@@ -36,12 +36,27 @@ export default function FrameDetail({
   };
 
   return (
-    <main className="shop">
+    <main className="shop product-detail-shop">
       <BackLink />
       <div className="detail">
-        {/* key reinicia el carrusel a la primera imagen al cambiar de color */}
-        <Carousel key={selected.id} p={selected} />
-        <div>
+        <div className="detail-media">
+          {/* key reinicia el carrusel a la primera imagen al cambiar de color */}
+          <Carousel key={selected.id} p={selected} />
+          <section className="frame-about" aria-labelledby="about-frame">
+            <p className="about-kicker">Acerca de</p>
+            <h2 id="about-frame">{selected.name}</h2>
+            <p className="desc">{selected.desc}</p>
+            <dl className="spec-table">
+              {specs.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        </div>
+        <aside className="detail-summary">
           <span className="idpill">ID: {selected.id}</span>
           <h1 className="dname">{selected.name}</h1>
           <p className="dbrand">{selected.brand}</p>
@@ -74,15 +89,6 @@ export default function FrameDetail({
               · {ok ? "Disponible" : "Agotado"}
             </span>
           </div>
-          <dl className="spec-cards">
-            {specs.map(([label, value]) => (
-              <div key={label} className="spec-card">
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="desc">{selected.desc}</p>
           <div className="actions">
             <a
               className="btn wa"
@@ -99,7 +105,7 @@ export default function FrameDetail({
             Elige un color arriba. Desliza las fotos en celular o usa las
             flechas; usa la lupa para ver los detalles.
           </p>
-        </div>
+        </aside>
       </div>
     </main>
   );

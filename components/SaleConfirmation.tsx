@@ -73,6 +73,16 @@ export default function SaleConfirmation({
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const displayProduct = product?.id.toUpperCase() === model.trim().toUpperCase() ? product : null;
+
+  const resetSale = () => {
+    setModel("");
+    setCustomerName("");
+    setPhone("");
+    setNotes("");
+    setPrescription(emptyPrescription);
+    setError("");
+  };
 
   const unlock = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -99,6 +109,7 @@ export default function SaleConfirmation({
     const data = (await response.json()) as { error?: string };
     setSaving(false);
     if (!response.ok) return setError(data.error ?? "No se pudo guardar la compra.");
+    resetSale();
     setSaved(true);
   };
 
@@ -141,12 +152,12 @@ export default function SaleConfirmation({
             </button>
           </div>
         ) : (
-          <form className="sale-form" onSubmit={submit}>
-            {product ? (
+          <form className="sale-form sale-record-form" onSubmit={submit}>
+            {displayProduct ? (
               <div className="sale-product">
-                <span>{product.brand}</span>
-                <strong>{product.name}</strong>
-                <small>{product.id} · {product.color} · {mxn(product.price)}</small>
+                <span>{displayProduct.brand}</span>
+                <strong>{displayProduct.name}</strong>
+                <small>{displayProduct.id} · {displayProduct.color} · {mxn(displayProduct.price)}</small>
               </div>
             ) : (
               <p className="sale-warning">Verifica el ID del modelo antes de confirmar.</p>

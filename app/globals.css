@@ -1273,6 +1273,9 @@ input:focus-visible {
 .frame-about summary::-webkit-details-marker {
   display: none;
 }
+.frame-about-mobile {
+  display: none;
+}
 .about-kicker {
   margin: 0 0 3px;
   color: var(--accent);
@@ -1427,15 +1430,6 @@ input:focus-visible {
   }
 }
 
-@container (min-width: 641px) {
-  .frame-about > summary {
-    pointer-events: none;
-  }
-  .frame-about:not([open]) > .frame-about-content {
-    display: block;
-  }
-}
-
 /* ===== RESPONSIVE — switches at 640px of the .shop container width ===== */
 @container (max-width: 640px) {
   .detail {
@@ -1458,6 +1452,12 @@ input:focus-visible {
     margin-top: 24px;
     padding: 0;
     border: 0;
+  }
+  .frame-about-desktop {
+    display: none;
+  }
+  .frame-about-mobile {
+    display: block;
   }
   .frame-about summary {
     position: relative;

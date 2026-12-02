@@ -8,6 +8,30 @@ import CopyButton from "./hover/touch/CopyButton";
 import BackLink from "./hover/touch/BackLink";
 import type { Product } from "@/lib/products";
 
+type Spec = [string, string];
+
+function FrameAboutContent({
+  description,
+  specs,
+}: {
+  description: string;
+  specs: Spec[];
+}) {
+  return (
+    <div className="frame-about-content">
+      <p className="desc">{description}</p>
+      <dl className="spec-table">
+        {specs.map(([label, value]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
 export default function FrameDetail({
   variants,
   initialId,
@@ -19,7 +43,7 @@ export default function FrameDetail({
     variants.find((v) => v.id === initialId) ?? variants[0],
   );
   const ok = selected.stock > 0;
-  const specs = [
+  const specs: Spec[] = [
     ["Color", selected.color],
     ["Forma", selected.shape],
     ["Tamaño", selected.size],
@@ -42,22 +66,17 @@ export default function FrameDetail({
         <div className="detail-media">
           {/* key reinicia el carrusel a la primera imagen al cambiar de color */}
           <Carousel key={selected.id} p={selected} />
-          <details className="frame-about">
+          <section className="frame-about frame-about-desktop" aria-labelledby="about-frame">
+            <p className="about-kicker">Acerca de</p>
+            <h2 id="about-frame">{selected.model}</h2>
+            <FrameAboutContent description={selected.desc} specs={specs} />
+          </section>
+          <details className="frame-about frame-about-mobile">
             <summary>
               <span className="about-kicker">Acerca de</span>
-              <h2>{selected.name}</h2>
+              <h2>{selected.model}</h2>
             </summary>
-            <div className="frame-about-content">
-              <p className="desc">{selected.desc}</p>
-              <dl className="spec-table">
-                {specs.map(([label, value]) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            <FrameAboutContent description={selected.desc} specs={specs} />
           </details>
         </div>
         <aside className="detail-summary">

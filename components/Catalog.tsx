@@ -17,8 +17,6 @@ import {
 } from "@tabler/icons-react";
 import ProductCard from "./ProductCard";
 import type { Product } from "@/lib/products";
-import Image from "next/image";
-import logo from "@/public/iso.png";
 
 type Key = "brand" | "shape" | "color" | "size" | "type";
 type Filters = Record<Key, string> & { q: string; stock: boolean };
@@ -130,18 +128,10 @@ export default function Catalog({ products }: { products: Product[] }) {
   return (
     <main className="shop">
       <div className="head">
-        <div className="brand">
-          <Image
-            src={logo}
-            alt="Vision Planet"
-            width={100}
-            priority
-            className="logo"
-          />
-          <div>
-            <p className="brandname">Vision Planet • Catálogo</p>
-            <p className="tag">Elige tu armazón y pídelo por WhatsApp</p>
-          </div>
+        <div>
+          <p className="eyebrow">Catálogo de armazones</p>
+          <h1 className="brandname">Encuentra tu próximo armazón</h1>
+          <p className="tag">Elige tu modelo y pídelo por WhatsApp</p>
         </div>
         <span className="count">
           {groups.length} modelo{groups.length === 1 ? "" : "s"}

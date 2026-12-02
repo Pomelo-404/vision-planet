@@ -19,6 +19,15 @@ export default function FrameDetail({
     variants.find((v) => v.id === initialId) ?? variants[0],
   );
   const ok = selected.stock > 0;
+  const specs = [
+    ["Color", selected.color],
+    ["Forma", selected.shape],
+    ["Tamaño", selected.size],
+    ["Medidas", `${selected.mm} mm`],
+    ["Material", selected.material],
+    ["Estilo", selected.style],
+    ["Tipo", selected.type],
+  ];
 
   const pick = (v: Product) => {
     setSelected(v);
@@ -65,21 +74,13 @@ export default function FrameDetail({
               · {ok ? "Disponible" : "Agotado"}
             </span>
           </div>
-          <dl className="specs">
-            <dt>Color</dt>
-            <dd>{selected.color}</dd>
-            <dt>Forma</dt>
-            <dd>{selected.shape}</dd>
-            <dt>Tamaño</dt>
-            <dd>{selected.size}</dd>
-            <dt>Medidas</dt>
-            <dd>{selected.mm} mm</dd>
-            <dt>Material</dt>
-            <dd>{selected.material}</dd>
-            <dt>Estilo</dt>
-            <dd>{selected.style}</dd>
-            <dt>Tipo</dt>
-            <dd>{selected.type}</dd>
+          <dl className="spec-cards">
+            {specs.map(([label, value]) => (
+              <div key={label} className="spec-card">
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
           </dl>
           <p className="desc">{selected.desc}</p>
           <div className="actions">

@@ -34,6 +34,28 @@ const emptyPrescription: Prescription = {
   prescriptionNotes: "",
 };
 
+function SignedRxInput({
+  value,
+  onChange,
+  placeholder,
+  label,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  placeholder: string;
+  label: string;
+}) {
+  const setSign = (sign: "+" | "-") => onChange(`${sign}${value.replace(/^[+-]/, "")}`);
+
+  return (
+    <span className="rx-signed-input">
+      <button type="button" onClick={() => setSign("-")} aria-label={`${label}: negativo`}>−</button>
+      <input value={value} onChange={(event) => onChange(event.target.value)} inputMode="decimal" placeholder={placeholder} aria-label={label} />
+      <button type="button" onClick={() => setSign("+")} aria-label={`${label}: positivo`}>+</button>
+    </span>
+  );
+}
+
 export default function SaleConfirmation({
   product,
   initialModel,
@@ -148,19 +170,19 @@ export default function SaleConfirmation({
                 <div className="rx-eye">
                   <h3>Ojo derecho <abbr title="Ojo derecho">OD</abbr></h3>
                   <div className="rx-fields">
-                    <label><span>Esfera</span><input value={prescription.odSphere} onChange={(event) => setPrescription((value) => ({ ...value, odSphere: event.target.value }))} inputMode="decimal" placeholder="-1.25" /></label>
-                    <label><span>Cilindro</span><input value={prescription.odCylinder} onChange={(event) => setPrescription((value) => ({ ...value, odCylinder: event.target.value }))} inputMode="decimal" placeholder="-0.50" /></label>
+                    <label><span>Esfera</span><SignedRxInput value={prescription.odSphere} onChange={(odSphere) => setPrescription((value) => ({ ...value, odSphere }))} placeholder="1.25" label="Esfera OD" /></label>
+                    <label><span>Cilindro</span><SignedRxInput value={prescription.odCylinder} onChange={(odCylinder) => setPrescription((value) => ({ ...value, odCylinder }))} placeholder="0.50" label="Cilindro OD" /></label>
                     <label><span>Eje</span><input value={prescription.odAxis} onChange={(event) => setPrescription((value) => ({ ...value, odAxis: event.target.value }))} inputMode="numeric" placeholder="180°" /></label>
-                    <label><span>Adición</span><input value={prescription.odAddition} onChange={(event) => setPrescription((value) => ({ ...value, odAddition: event.target.value }))} inputMode="decimal" placeholder="+2.00" /></label>
+                    <label><span>Adición</span><SignedRxInput value={prescription.odAddition} onChange={(odAddition) => setPrescription((value) => ({ ...value, odAddition }))} placeholder="2.00" label="Adición OD" /></label>
                   </div>
                 </div>
                 <div className="rx-eye">
                   <h3>Ojo izquierdo <abbr title="Ojo izquierdo">OI</abbr></h3>
                   <div className="rx-fields">
-                    <label><span>Esfera</span><input value={prescription.oiSphere} onChange={(event) => setPrescription((value) => ({ ...value, oiSphere: event.target.value }))} inputMode="decimal" placeholder="-1.25" /></label>
-                    <label><span>Cilindro</span><input value={prescription.oiCylinder} onChange={(event) => setPrescription((value) => ({ ...value, oiCylinder: event.target.value }))} inputMode="decimal" placeholder="-0.50" /></label>
+                    <label><span>Esfera</span><SignedRxInput value={prescription.oiSphere} onChange={(oiSphere) => setPrescription((value) => ({ ...value, oiSphere }))} placeholder="1.25" label="Esfera OI" /></label>
+                    <label><span>Cilindro</span><SignedRxInput value={prescription.oiCylinder} onChange={(oiCylinder) => setPrescription((value) => ({ ...value, oiCylinder }))} placeholder="0.50" label="Cilindro OI" /></label>
                     <label><span>Eje</span><input value={prescription.oiAxis} onChange={(event) => setPrescription((value) => ({ ...value, oiAxis: event.target.value }))} inputMode="numeric" placeholder="180°" /></label>
-                    <label><span>Adición</span><input value={prescription.oiAddition} onChange={(event) => setPrescription((value) => ({ ...value, oiAddition: event.target.value }))} inputMode="decimal" placeholder="+2.00" /></label>
+                    <label><span>Adición</span><SignedRxInput value={prescription.oiAddition} onChange={(oiAddition) => setPrescription((value) => ({ ...value, oiAddition }))} placeholder="2.00" label="Adición OI" /></label>
                   </div>
                 </div>
               </div>

@@ -463,6 +463,34 @@ input:focus-visible {
   padding: 8px;
   font-size: 13px;
 }
+.rx-signed-input {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) 26px;
+  align-items: stretch;
+}
+.sale-form .rx-signed-input input {
+  min-width: 0;
+  border-radius: 0;
+  text-align: center;
+}
+.rx-signed-input button {
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+}
+.rx-signed-input button:first-child {
+  border-radius: 8px 0 0 8px;
+}
+.rx-signed-input button:last-child {
+  border-radius: 0 8px 8px 0;
+}
+.rx-signed-input button:active {
+  background: #d8efec;
+}
 .rx-measurements {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -473,6 +501,24 @@ input:focus-visible {
   font-size: 12px !important;
 }
 @media (max-width: 540px) {
+  .sale-page {
+    display: block;
+    padding: 0;
+  }
+  .sale-card {
+    width: 100%;
+    min-height: 100dvh;
+    padding: 18px 12px 30px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .prescription {
+    padding: 11px;
+  }
+  .rx-eye {
+    padding: 10px;
+  }
   .rx-eyes,
   .rx-measurements {
     grid-template-columns: 1fr;
@@ -1171,22 +1217,34 @@ input:focus-visible {
   font-size: 14px;
   color: #8a3b2f;
 }
-.specs {
+.spec-cards {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 7px 16px;
-  margin: 16px 0;
-  font-size: 14px;
-  border-top: 1px solid var(--line);
-  padding-top: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 18px 0;
+  padding: 0;
 }
-.specs dt {
+.spec-card {
+  min-width: 0;
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+.spec-card dt {
+  margin-bottom: 3px;
   color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
-.specs dd {
+.spec-card dd {
+  overflow: hidden;
   margin: 0;
-  text-align: right;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .desc {
   font-size: 14px;

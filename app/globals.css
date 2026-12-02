@@ -92,7 +92,7 @@ input:focus-visible {
 .product-page .shop {
   width: min(calc(100% - (var(--pad) * 2)), var(--maxw));
   margin-top: 0;
-  margin-bottom: 38px;
+  margin-bottom: 0;
 }
 .product-page .product-detail-shop {
   width: min(calc(100% - (var(--pad) * 2)), 1500px);
@@ -278,8 +278,9 @@ input:focus-visible {
 }
 @media (max-width: 680px) {
   .product-page .shop {
+    width: 100%;
     margin-top: 0;
-    margin-bottom: 22px;
+    margin-bottom: 0;
   }
   .store-header {
     grid-template-columns: 1fr auto auto;
@@ -1266,6 +1267,12 @@ input:focus-visible {
   padding: 28px 0 0;
   border-top: 1px solid var(--line);
 }
+.frame-about summary {
+  list-style: none;
+}
+.frame-about summary::-webkit-details-marker {
+  display: none;
+}
 .about-kicker {
   margin: 0 0 3px;
   color: var(--accent);
@@ -1420,6 +1427,15 @@ input:focus-visible {
   }
 }
 
+@container (min-width: 641px) {
+  .frame-about > summary {
+    pointer-events: none;
+  }
+  .frame-about:not([open]) > .frame-about-content {
+    display: block;
+  }
+}
+
 /* ===== RESPONSIVE — switches at 640px of the .shop container width ===== */
 @container (max-width: 640px) {
   .detail {
@@ -1437,6 +1453,51 @@ input:focus-visible {
   }
   .spec-table > div:last-child {
     border-bottom: 1px solid var(--line);
+  }
+  .frame-about {
+    margin-top: 24px;
+    padding: 0;
+    border: 0;
+  }
+  .frame-about summary {
+    position: relative;
+    display: grid;
+    gap: 2px;
+    padding: 15px 48px 15px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    cursor: pointer;
+  }
+  .frame-about summary::after {
+    position: absolute;
+    top: 50%;
+    right: 17px;
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--accent);
+    content: "+";
+    font-size: 18px;
+    line-height: 1;
+    transform: translateY(-50%);
+  }
+  .frame-about[open] summary {
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+  .frame-about[open] summary::after {
+    content: "−";
+  }
+  .frame-about-content {
+    padding: 18px 16px;
+    border: 1px solid var(--line);
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+    background: var(--card);
   }
   .fpanel.open {
     display: block;

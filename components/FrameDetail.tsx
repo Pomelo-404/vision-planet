@@ -42,19 +42,23 @@ export default function FrameDetail({
         <div className="detail-media">
           {/* key reinicia el carrusel a la primera imagen al cambiar de color */}
           <Carousel key={selected.id} p={selected} />
-          <section className="frame-about" aria-labelledby="about-frame">
-            <p className="about-kicker">Acerca de</p>
-            <h2 id="about-frame">{selected.name}</h2>
-            <p className="desc">{selected.desc}</p>
-            <dl className="spec-table">
-              {specs.map(([label, value]) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
+          <details className="frame-about">
+            <summary>
+              <span className="about-kicker">Acerca de</span>
+              <h2>{selected.name}</h2>
+            </summary>
+            <div className="frame-about-content">
+              <p className="desc">{selected.desc}</p>
+              <dl className="spec-table">
+                {specs.map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </details>
         </div>
         <aside className="detail-summary">
           <span className="idpill">ID: {selected.id}</span>

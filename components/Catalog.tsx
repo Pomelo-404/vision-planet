@@ -39,6 +39,13 @@ const empty: Filters = {
   stock: false,
 };
 
+const normaliseSearch = (value: string) =>
+  value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]/gi, "")
+    .toLowerCase();
+
 export default function Catalog({ products }: { products: Product[] }) {
   const searchParams = useSearchParams();
   return <CatalogContent key={searchParams.get("type") ?? "all"} products={products} />;
@@ -96,8 +103,9 @@ function CatalogContent({ products }: { products: Product[] }) {
 
   // filtra a nivel variante
   const filtered = products.filter((p) => {
-    const q = f.q.toLowerCase();
-    if (q && !`${p.name} ${p.id} ${p.brand}`.toLowerCase().includes(q))
+    const q = normaliseSearch(f.q);
+    const searchable = normaliseSearch(`${p.name} ${p.model} ${p.id} ${p.brand}`);
+    if (q && !searchable.includes(q))
       return false;
     return (
       cats.every((c) => !f[c.k] || p[c.k] === f[c.k]) &&

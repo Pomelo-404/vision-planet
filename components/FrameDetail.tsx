@@ -68,13 +68,13 @@ export default function FrameDetail({
           <Carousel key={selected.id} p={selected} />
           <section className="frame-about frame-about-desktop" aria-labelledby="about-frame">
             <p className="about-kicker">Acerca de</p>
-            <h2 id="about-frame">{selected.model}</h2>
+            <h2 id="about-frame">{selected.id}</h2>
             <FrameAboutContent description={selected.desc} specs={specs} />
           </section>
           <details className="frame-about frame-about-mobile">
             <summary>
               <span className="about-kicker">Acerca de</span>
-              <h2>{selected.model}</h2>
+              <h2>{selected.id}</h2>
             </summary>
             <FrameAboutContent description={selected.desc} specs={specs} />
           </details>
